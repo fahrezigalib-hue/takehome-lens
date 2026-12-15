@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TakeHome Lens — what a gig really pays you</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>🔎 TakeHome Lens</h1>
+<p class="tag">A $500 gig is never $500. Platform fee, payment fee, FX, tax reserve, costs —
+see your real take-home and your real hourly rate, offline, before you accept the job.</p></header>
+
+<main>
+<section class="card">
+<h2>Your gig</h2>
+<div class="grid">
+<label>Gross pay (foreign, e.g. USD)<input id="gross" type="number" value="500" min="0"></label>
+<label>Platform fee %<input id="platformPct" type="number" value="20" min="0" max="90"></label>
+<label>Payment / withdrawal fee %<input id="paymentPct" type="number" value="3" min="0" max="50"></label>
+<label>Exchange rate (local per 1 foreign)<input id="fx" type="number" value="16000" min="0"></label>
+<label>Tax reserve %<input id="taxPct" type="number" value="5" min="0" max="90"></label>
+<label>Your costs (local)<input id="costs" type="number" value="200000" min="0"></label>
+<label>Hours of work<input id="hours" type="number" value="20" min="0"></label>
+<label>Target take-home (local)<input id="target" type="number" value="6000000" min="0"></label>
+</div>
+<div class="presets">
+<button data-preset="20,3">Marketplace 20%</button>
+<button data-preset="10,3">Marketplace 10%</button>
+<button data-preset="0,3">Direct client</button>
+<button data-preset="30,5">App store 30%</button>
+</div>
+</section>
+
+<section class="card result">
+<div class="big"><span id="verdict" class="badge">—</span>
+<div><div class="label">Real take-home (local)</div><div id="takeHome" class="amount">—</div></div></div>
+<ul id="breakdown"></ul>
+<p id="insight"></p>
+<button id="download">⬇ Download report (.txt)</button>
+</section>
+
+<section class="card">
+<h2>Same gig, different platform</h2>
+<table id="compare"><thead><tr><th>Route</th><th>Fees leak</th><th>Take-home</th><th>Per hour</th></tr></thead><tbody></tbody></table>
+<p class="note">Estimate only — not tax advice. No account, no tracking, nothing leaves this device.</p>
+</section>
+</main>
+<footer>Built for Syntax Hacks 2026 · solo, Indonesia · MIT</footer>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body></html>
